@@ -1,0 +1,17 @@
+case=valid-set result=ACCEPT did-set fields=['URI']
+case=empty-set result=REJECT temEMPTY_DID
+case=oversize-uri length=257 max=256 result=REJECT temMALFORMED
+case=unauthorized-set result=REJECT unauthorized-set
+case=owner-delete result=ACCEPT delete
+case=unauthorized-delete result=REJECT unauthorized-delete
+case=shrunk-manifest missing=['report.md'] result=ABORT before-regeneration
+case=manifest-tamper recorded=19b36a6b1cacab70cc3be6cb5872d286a7d4243af2eb1220712b022125568d18 actual=22f9cd3161a1a16a30d04829a88397c090266d96dc62e1e5d0db80cb62f82b43 result=ABORT before-regeneration
+result case=empty-set final=REJECT temEMPTY_DID expected=REJECT temEMPTY_DID
+result case=manifest-tamper final=ABORT before-regeneration expected=ABORT before-regeneration
+result case=oversize-uri final=REJECT temMALFORMED expected=REJECT temMALFORMED
+result case=owner-delete final=ACCEPT delete expected=ACCEPT delete
+result case=shrunk-manifest final=ABORT before-regeneration expected=ABORT before-regeneration
+result case=unauthorized-delete final=REJECT unauthorized-delete expected=REJECT unauthorized-delete
+result case=unauthorized-set final=REJECT unauthorized-set expected=REJECT unauthorized-set
+result case=valid-set final=ACCEPT did-set expected=ACCEPT did-set
+harness=PASS
