@@ -1,17 +1,41 @@
-case=valid-set result=ACCEPT did-set fields=['URI']
-case=empty-set result=REJECT temEMPTY_DID
-case=oversize-uri length=257 max=256 result=REJECT temMALFORMED
-case=unauthorized-set result=REJECT unauthorized-set
-case=owner-delete result=ACCEPT delete
-case=unauthorized-delete result=REJECT unauthorized-delete
+case=create-uri result=ACCEPT did-created fields=['uri']
+case=update-doc result=ACCEPT did-updated fields=['doc', 'uri']
+case=update-clear-uri result=ACCEPT did-updated fields=['doc']
+case=update-clear-all-empty result=REJECT tecEMPTY_DID
+case=delete result=ACCEPT did-deleted
+case=delete-missing result=REJECT tecNO_ENTRY
+case=create-empty-no-fields result=REJECT temEMPTY_DID
+case=create-all-empty-strings result=REJECT temEMPTY_DID
+case=create-oversize-uri result=REJECT temMALFORMED
+case=create-oversize-doc result=REJECT temMALFORMED
+case=create-oversize-data result=REJECT temMALFORMED
+case=create-insufficient-reserve result=REJECT tecINSUFFICIENT_RESERVE
+case=create-data-only result=ACCEPT did-created fields=['data']
+case=recreate-after-delete result=ACCEPT did-created fields=['uri']
+case=amendment-fix-empty-did-off result=ACCEPT did-created fields=[]
+case=amendment-gating-modelled result=ACCEPT fixEmptyDID-modelled
+case=account-deletion-interaction-modelled result=ACCEPT did-owner-cleanup-modelled
+case=resource-exhaustion-10000-dids result=ACCEPT dids=10000
 case=shrunk-manifest missing=['report.md'] result=ABORT before-regeneration
-case=manifest-tamper recorded=19b36a6b1cacab70cc3be6cb5872d286a7d4243af2eb1220712b022125568d18 actual=22f9cd3161a1a16a30d04829a88397c090266d96dc62e1e5d0db80cb62f82b43 result=ABORT before-regeneration
-result case=empty-set final=REJECT temEMPTY_DID expected=REJECT temEMPTY_DID
-result case=manifest-tamper final=ABORT before-regeneration expected=ABORT before-regeneration
-result case=oversize-uri final=REJECT temMALFORMED expected=REJECT temMALFORMED
-result case=owner-delete final=ACCEPT delete expected=ACCEPT delete
-result case=shrunk-manifest final=ABORT before-regeneration expected=ABORT before-regeneration
-result case=unauthorized-delete final=REJECT unauthorized-delete expected=REJECT unauthorized-delete
-result case=unauthorized-set final=REJECT unauthorized-set expected=REJECT unauthorized-set
-result case=valid-set final=ACCEPT did-set expected=ACCEPT did-set
+case=manifest-tamper recorded=269790c924baf59c95ed0ab61be3953f4eec6ae1ee38e87f83e373155de15993 actual=9af8a977c64a8b183a45f7874b1d3380cac2f8e94694f8af08846009b3d0f32c result=ABORT before-regeneration
+result case=account-deletion-interaction-modelled final=ACCEPT did-owner-cleanup-modelled
+result case=amendment-fix-empty-did-off final=ACCEPT did-created fields=[]
+result case=amendment-gating-modelled final=ACCEPT fixEmptyDID-modelled
+result case=create-all-empty-strings final=REJECT temEMPTY_DID
+result case=create-data-only final=ACCEPT did-created fields=['data']
+result case=create-empty-no-fields final=REJECT temEMPTY_DID
+result case=create-insufficient-reserve final=REJECT tecINSUFFICIENT_RESERVE
+result case=create-oversize-data final=REJECT temMALFORMED
+result case=create-oversize-doc final=REJECT temMALFORMED
+result case=create-oversize-uri final=REJECT temMALFORMED
+result case=create-uri final=ACCEPT did-created fields=['uri']
+result case=delete final=ACCEPT did-deleted
+result case=delete-missing final=REJECT tecNO_ENTRY
+result case=manifest-tamper final=ABORT before-regeneration
+result case=recreate-after-delete final=ACCEPT did-created fields=['uri']
+result case=resource-exhaustion-10000-dids final=ACCEPT dids=10000
+result case=shrunk-manifest final=ABORT before-regeneration
+result case=update-clear-all-empty final=REJECT tecEMPTY_DID
+result case=update-clear-uri final=ACCEPT did-updated fields=['doc']
+result case=update-doc final=ACCEPT did-updated fields=['doc', 'uri']
 harness=PASS
