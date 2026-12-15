@@ -1,12 +1,19 @@
-name: verify
-on: [push]
+name: ci
+on: [push, pull_request]
 jobs:
-  clean-runner:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 --version && uname -a
+      - name: Show environment
+        run: |
+          python3 --version
+          uname -a
       - name: Verify committed manifest before regeneration
         run: sha256sum -c evidence/SHA256SUMS
-      - run: bash run_all.sh
-      - run: cat evidence/harness.log evidence/SHA256SUMS
+      - name: Run harness
+        run: bash run_all.sh
+      - name: Show evidence
+        run: |
+          cat evidence/harness.log
+          cat evidence/SHA256SUMS
